@@ -47,6 +47,7 @@ public class MainActivity extends AppCompatActivity {
         Button botonServicios = findViewById(R.id.boton_ver_servicios);
         Button botonTurno = findViewById(R.id.boton_pedir_turno);
         Button botonGaleria = findViewById(R.id.boton_galeria);
+        Button botonCerrarSesion = findViewById(R.id.boton_cerrar_sesion);
 
         botonLlamar.setOnClickListener(new View.OnClickListener() {
             @Override
@@ -76,6 +77,13 @@ public class MainActivity extends AppCompatActivity {
             public void onClick(View v) {
                 Intent intent = new Intent(MainActivity.this, GaleriaActivity.class);
                 startActivity(intent);
+            }
+        });
+
+        botonCerrarSesion.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                cerrarSesion();
             }
         });
     }
@@ -129,6 +137,14 @@ public class MainActivity extends AppCompatActivity {
         } else {
             resumenTurnos.setText(getString(R.string.resumen_turnos, cantidad));
         }
+    }
+
+    private void cerrarSesion() {
+        mAuth.signOut();
+        Toast.makeText(this, R.string.toast_sesion_cerrada, Toast.LENGTH_SHORT).show();
+        Intent intent = new Intent(MainActivity.this, LoginActivity.class);
+        startActivity(intent);
+        finish();
     }
 
     public void llamarVeterinaria() {

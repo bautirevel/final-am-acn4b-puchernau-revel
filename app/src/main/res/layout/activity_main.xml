@@ -152,6 +152,13 @@
                     android:textSize="@dimen/text_size_body" />
             </LinearLayout>
 
+            <Button
+                android:id="@+id/boton_cerrar_sesion"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/spacing_large"
+                android:text="@string/btn_cerrar_sesion" />
+
         </LinearLayout>
     </ScrollView>
 
