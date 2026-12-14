@@ -57,6 +57,16 @@
             android:orientation="vertical"
             android:padding="@dimen/spacing_medium">
 
+            <TextView
+                android:id="@+id/texto_saludo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/spacing_small"
+                android:text="@string/saludo_cargando"
+                android:textColor="@color/colorPrimaryDark"
+                android:textSize="@dimen/text_size_subtitle"
+                android:textStyle="bold" />
+
             <ImageView
                 android:id="@+id/imagen_hero"
                 android:layout_width="match_parent"
