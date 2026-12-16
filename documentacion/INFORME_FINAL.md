@@ -76,3 +76,49 @@ La app sigue hecha en **Java** con un enfoque **multi-activity**: cada pantalla 
 * `registrarUsuario()` llama a `createUserWithEmailAndPassword` de **FirebaseAuth**.
 * Si la cuenta se creó, `guardarUsuario()` guarda un documento en la colección **usuarios** de **Firestore** con el nombre y el email. El id del documento es el UID del usuario.
 * Cuando se guarda, muestra un Toast y abre el Inicio.
+
+### Pantalla 1 - Inicio (`MainActivity`), cambios para el final
+* Arriba muestra un saludo **"Hola, nombre"**. `cargarDatosUsuario()` busca en Firestore el documento del usuario en la colección **usuarios**, usando su UID, y lee el campo `nombre`. Mientras carga dice *Cargando tus datos...*. Si no lo puede traer, muestra el email y un Toast de error.
+* Nuevo botón **Cerrar sesión**, que llama a `signOut()` de FirebaseAuth, muestra un Toast y vuelve al Login.
+
+Las pantallas 2 a 5 (Servicios, Detalle, Pedir turno y Pacientes felices) quedan igual que en el parcial 2. Su descripción está en `INFORME_PARCIAL_2.md`.
+
+---
+
+## 4. Firebase
+
+**Proyecto:** `centro-veterinario-app`, con la app Android registrada con el paquete `com.example.centroveterinarioapp`. El archivo `google-services.json` está en la carpeta `app`.
+
+**Dependencias:** el plugin `com.google.gms.google-services` y, con el BoM de Firebase, `firebase-auth` y `firebase-firestore`.
+
+**Authentication:** método de acceso con **correo electrónico y contraseña**.
+
+**Firestore:** base creada en modo de prueba, con esta estructura:
+
+```
+usuarios (colección)
+ └── {uid del usuario} (documento)
+      ├── nombre: "Bautista"
+      └── email: "bautista@mail.com"
+```
+
+---
+
+## 5. Requisitos de la consigna
+
+| Requisito | Dónde está |
+|---|---|
+| Varias pantallas con navegación | Login, Registro, Inicio, Servicios, Detalle, Pedir turno, Pacientes felices |
+| Informe con cada pantalla y su flujo | Este informe e `INFORME_PARCIAL_2.md` |
+| ConstraintLayout | Raíz de todas las pantallas |
+| LinearLayout vertical y horizontal | Contenedores de los formularios, barra superior y botonera del Inicio |
+| Button y TextView | En todas las pantallas |
+| Contenidos reales con imágenes | Servicios con fotos reales, galería de perros desde una API |
+| Eventos | `setOnClickListener` en los botones, click y click largo en las listas |
+| Comportamiento dinámico | Turnos agregados a la lista, saludo con el nombre del usuario |
+| Pasaje de datos entre activities | Servicio elegido (Serializable) y servicio del turno (Bundle) |
+| Firebase Auth (login) | `LoginActivity` y `RegistroActivity` |
+| Firestore trayendo un documento | `MainActivity.cargarDatosUsuario()` lee el documento del usuario |
+| Toast | Login, registro, errores, cierre de sesión |
+| Strings, dimensiones y colores organizados | `strings.xml`, `dimens.xml`, `colors.xml` |
+| Convención de commits | Conventional commits (`feat`, `docs`, `build`, `chore`) |
