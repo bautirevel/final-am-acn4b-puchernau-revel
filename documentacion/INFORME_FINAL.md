@@ -1,4 +1,4 @@
-# Final - Aplicaciones Móviles
+﻿# Final - Aplicaciones Móviles
 
 ## Integrantes
 * Puchernau Baffa Theo
@@ -6,7 +6,7 @@
 
 Comisión: ACN4BV
 
-Repositorio: https://github.com/bautirevel/final-am-acn4bv-puchernau-revel
+Repositorio: https://github.com/bautirevel/final-am-acn4b-puchernau-revel
 
 ---
 
